@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chon"
+version = "0.1.0"
+description = "Multi-advisor peer review — five lenses, one question"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.50.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+chon = "advisor:main"
+
+[tool.hatch.build.targets.wheel]
+include = ["advisor.py"]
